@@ -1,14 +1,14 @@
 /* ====== DADOS DA FESTA (é só trocar aqui) ====== */
 const FESTA = {
-  nome: "Yara",
+  nome: "Yaya",
   data: "2027-01-03",          // ano-mês-dia
-  hora: "14:00",               // ex.: "15:00" (vazio = "em breve")
-  horaFim: "",
+  hora: "15:00",               // ex.: "15:00" (vazio = "em breve")
+  horaFim: "19:00",           // término, usado só no evento da agenda
   local: "Salão de Festas",
   endereco: "Rua Ribeira do Pombal, 51 – Vila Sílvia – São Paulo",
   whatsapp: "11994482735"
 };
-/* ====== FOTO: troque aqui pela foto da Yara (data:image/...) ====== */
+/* ====== FOTO: troque aqui pela foto da Yaya (data:image/...) ====== */
 const FOTO="imagens/foto-yara.jpg";
 /* =============================================== */
 const $=id=>document.getElementById(id);
@@ -79,7 +79,7 @@ $("bCal").onclick=()=>$("menu").style.display="flex";
 $("calX").onclick=()=>$("menu").style.display="none";
 $("calI").onclick=()=>{
   const dl=FESTA.hora?`DTSTART;TZID=America/Sao_Paulo:${ini}\r\nDTEND;TZID=America/Sao_Paulo:${fim}`:`DTSTART;VALUE=DATE:${ini}\r\nDTEND;VALUE=DATE:${fim}`;
-  const ics=`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Convite//PT\r\nBEGIN:VEVENT\r\nUID:yara-${ini}@convite\r\nDTSTAMP:${ini.length>8?ini:ini+"T000000"}\r\n${dl}\r\nSUMMARY:${titulo}\r\nLOCATION:${([FESTA.local,FESTA.endereco].filter(Boolean).join(", ")).replace(/,/g,"\\,")}\r\nBEGIN:VALARM\r\nTRIGGER:-P1D\r\nACTION:DISPLAY\r\nDESCRIPTION:Amanhã é o aniversário da ${FESTA.nome}!\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR`;
+  const ics=`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Convite//PT\r\nBEGIN:VEVENT\r\nUID:yaya-${ini}@convite\r\nDTSTAMP:${ini.length>8?ini:ini+"T000000"}\r\n${dl}\r\nSUMMARY:${titulo}\r\nLOCATION:${([FESTA.local,FESTA.endereco].filter(Boolean).join(", ")).replace(/,/g,"\\,")}\r\nBEGIN:VALARM\r\nTRIGGER:-P1D\r\nACTION:DISPLAY\r\nDESCRIPTION:Amanhã é o aniversário da ${FESTA.nome}!\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR`;
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));a.download="aniversario-3-aninhos.ics";document.body.appendChild(a);a.click();a.remove();
 };
 
