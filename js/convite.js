@@ -280,8 +280,8 @@ function atualizaRastro(r,now,add,x,y,gap){
   r.fita.setAttribute("d",fecha(A,B));r.fita2.setAttribute("d",fecha(C,D));
   const N=r.pets.length;
   r.pets.forEach((e,j)=>{const i=Math.min(n-1,s0+Math.round(j*(m-1)/(N-1))),p=h[i],[tx,ty]=nrm(i);
-    const age=(now-p.t)/VIDA,off=Math.sin(j*1.9+now/210)*(7+9*((j*13)%7)/6)*Math.min(1,age*2.5),esc=(1-age*.55)*(.85+.3*((j*37)%10)/10),op=Math.max(0,Math.min(1,(1-age)*1.5*rampa(i))).toFixed(2);
-    const tr=`translate(${(p.x-ty*off).toFixed(1)},${(p.y+tx*off-age*10).toFixed(1)}) scale(${esc.toFixed(2)})`;
+    const age=(now-p.t)/VIDA,off=(((j*53)%97)/48.5-1)*30*Math.min(1,age*3)+Math.sin(j*1.9+now/230)*7*Math.min(1,age*2.5),jt=(((j*79)%89)/44.5-1)*16,esc=(1-age*.55)*(.85+.3*((j*37)%10)/10),op=Math.max(0,Math.min(1,(1-age)*1.5*rampa(i))).toFixed(2);
+    const tr=`translate(${(p.x-ty*off+tx*jt).toFixed(1)},${(p.y+tx*off+ty*jt-age*16).toFixed(1)}) scale(${esc.toFixed(2)})`;
     e.setAttribute("transform",tr);e.setAttribute("opacity",op);
     if(e._v){e._v.setAttribute("transform",tr);e._v.setAttribute("opacity",op)}});
 }
@@ -463,7 +463,7 @@ addEventListener("resize",()=>{ajustaMar();ajustaCamadas()});ajustaMar();ajustaC
 })();
 /* ====== SOM: praia tranquila + gaivotas distantes ====== */
 const mar={ok:false,out:null,src:null,lfos:[]};
-const NIV1=.28,NIV2=.2;
+const NIV1=.13,NIV2=.09;
 function marStart(){
   if(!ac)audioInit();
   if(mar.ok||mar.fim)return;mar.ok=true;
